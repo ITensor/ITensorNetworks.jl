@@ -13,5 +13,5 @@ jobs:
   tagbot:
     name: "TagBot"
     if: "github.event_name == 'workflow_dispatch' || github.actor == 'JuliaTagBot'"
-    uses: "ITensor/ITensorActions/.github/workflows/TagBot.yml@v2"
+    uses: "ITensor/ITensorActions/.github/workflows/TagBot.yml@v3"
     secrets: "inherit"
