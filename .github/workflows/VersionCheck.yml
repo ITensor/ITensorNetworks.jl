@@ -10,6 +10,6 @@ permissions:
 jobs:
   version-check:
     name: "VersionCheck"
-    uses: "ITensor/ITensorActions/.github/workflows/VersionCheck.yml@v2"
+    uses: "ITensor/ITensorActions/.github/workflows/VersionCheck.yml@v3"
     with:
       localregistry: "https://github.com/ITensor/ITensorRegistry.git"
