@@ -47,24 +47,24 @@ function simple_update_bp(
     ]
     inv_sqrt_envs_v1 = [
         map_eigvals(
-                inv ∘ sqrt,
-                env,
-                inds(env)[1],
-                inds(env)[2];
-                cutoff,
-                ishermitian = true
-            )
+            inv ∘ sqrt,
+            env,
+            inds(env)[1],
+            inds(env)[2];
+            cutoff,
+            ishermitian = true
+        )
             for env in envs_v1
     ]
     inv_sqrt_envs_v2 = [
         map_eigvals(
-                inv ∘ sqrt,
-                env,
-                inds(env)[1],
-                inds(env)[2];
-                cutoff,
-                ishermitian = true
-            )
+            inv ∘ sqrt,
+            env,
+            inds(env)[1],
+            inds(env)[2];
+            cutoff,
+            ishermitian = true
+        )
             for env in envs_v2
     ]
     ψᵥ₁ = contract([ψ[v⃗[1]]; sqrt_envs_v1])

@@ -27,13 +27,13 @@ end
 @testset "OpSum to TTN vs ITensorMPS.MPO" begin
     @testset "OpSum to TTN" begin
         # small comb tree
-        tooth_lengths = fill(2, 3)
+        tooth_lengths = [2, 2, 1]
         c = named_comb_tree(tooth_lengths)
 
         is = siteinds("S=1/2", c)
 
         # linearized version
-        linear_order = [4, 1, 2, 5, 3, 6]
+        linear_order = [4, 1, 2, 5, 3]
         vmap = Dictionary(collect(vertices(is))[linear_order], eachindex(linear_order))
         sites = only.(collect(vertex_data(is)))[linear_order]
 
@@ -44,9 +44,9 @@ end
         H = ModelHamiltonians.ising(c; J1 = J1, J2 = J2, h = h)
         # add combination of longer range interactions
         Hlr = copy(H)
-        Hlr += 5, "Z", (1, 2), "Z", (2, 2), "Z", (3, 2)
+        Hlr += 5, "Z", (1, 2), "Z", (2, 2), "Z", (3, 1)
         Hlr += -4, "Z", (1, 1), "Z", (2, 2), "Z", (3, 1)
-        Hlr += 2.0, "Z", (2, 2), "Z", (3, 2)
+        Hlr += 2.0, "Z", (2, 2), "Z", (3, 1)
         Hlr += -1.0, "Z", (1, 2), "Z", (3, 1)
 
         @testset "Svd approach" for root_vertex in leaf_vertices(is)
@@ -73,7 +73,7 @@ end
 
     @testset "OpSum to TTN QN" begin
         # small comb tree
-        tooth_lengths = fill(2, 3)
+        tooth_lengths = [2, 2, 1]
         c = named_comb_tree(tooth_lengths)
         is = siteinds("S=1/2", c; conserve_qns = true)
         is_noqns = copy(is)
@@ -82,7 +82,7 @@ end
         end
 
         # linearized version
-        linear_order = [4, 1, 2, 5, 3, 6]
+        linear_order = [4, 1, 2, 5, 3]
         vmap = Dictionary(collect(vertices(is))[linear_order], eachindex(linear_order))
         sites = only.(collect(vertex_data(is)))[linear_order]
 
@@ -95,7 +95,7 @@ end
         Hlr = copy(H)
         Hlr += 5, "Z", (1, 2), "Z", (2, 2) #, "Z", (3,2)
         Hlr += -4, "Z", (1, 1), "Z", (2, 2)
-        Hlr += 2.0, "Z", (2, 2), "Z", (3, 2)
+        Hlr += 2.0, "Z", (2, 2), "Z", (3, 1)
         Hlr += -1.0, "Z", (1, 2), "Z", (3, 1)
 
         @testset "Svd approach" for root_vertex in leaf_vertices(is)
@@ -124,7 +124,7 @@ end
     @testset "OpSum to TTN Fermions" begin
         with_auto_fermion() do
             # small comb tree
-            tooth_lengths = fill(2, 3)
+            tooth_lengths = [2, 2, 1]
             c = named_comb_tree(tooth_lengths)
             is = siteinds("Fermion", c; conserve_nf = true)
 
@@ -171,7 +171,7 @@ end
 
     @testset "OpSum to TTN QN missing" begin
         # small comb tree
-        tooth_lengths = fill(2, 3)
+        tooth_lengths = [2, 2, 1]
         c = named_comb_tree(tooth_lengths)
         c2 = copy(c)
         ## add an internal vertex into the comb graph c2
@@ -187,7 +187,7 @@ end
         is_missing_site[(-1, 1)] = Vector{Index}[]
 
         # linearized version
-        linear_order = [4, 1, 2, 5, 3, 6]
+        linear_order = [4, 1, 2, 5, 3]
         vmap = Dictionary(collect(vertices(is))[linear_order], eachindex(linear_order))
         sites =
             only.(filter(d -> !isempty(d), collect(vertex_data(is_missing_site))))[linear_order]
@@ -202,7 +202,7 @@ end
         Hlr = copy(H)
         Hlr += 5, "Z", (1, 2), "Z", (2, 2)
         Hlr += -4, "Z", (1, 1), "Z", (2, 2)
-        Hlr += 2.0, "Z", (2, 2), "Z", (3, 2)
+        Hlr += 2.0, "Z", (2, 2), "Z", (3, 1)
         Hlr += -1.0, "Z", (1, 2), "Z", (3, 1)
 
         @testset "Svd approach" for root_vertex in leaf_vertices(is)

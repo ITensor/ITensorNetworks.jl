@@ -632,9 +632,9 @@ function add(tn1::AbstractITensorNetwork, tn2::AbstractITensorNetwork)
             edges_tn1,
             [
                 Index(
-                        dim(only(linkinds(tn1, e))) + dim(only(linkinds(tn2, e))),
-                        tags(only(linkinds(tn1, e)))
-                    ) for e in edges_tn1
+                    dim(only(linkinds(tn1, e))) + dim(only(linkinds(tn2, e))),
+                    tags(only(linkinds(tn1, e)))
+                ) for e in edges_tn1
             ]
         )
     )

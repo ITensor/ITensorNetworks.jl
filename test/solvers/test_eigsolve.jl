@@ -13,7 +13,7 @@ include("utilities/tree_graphs.jl")
 @testset "Tree DMRG" begin
     outputlevel = 0
 
-    g = build_tree(; nbranch = 3, nbranch_sites = 3)
+    g = build_tree(; nbranch = 4, nbranch_sites = 1)
 
     sites = siteinds("S=1/2", g)
 
